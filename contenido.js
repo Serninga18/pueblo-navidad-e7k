@@ -1,0 +1,59 @@
+// =====================================================================
+//  CONTENIDO DEL CALENDARIO — este es el único archivo que tienes que editar
+// =====================================================================
+//
+//  Cada día puede llevar cualquiera de estos campos (todos opcionales):
+//
+//    titulo:      "Texto grande de arriba"
+//    texto:       "Tu mensaje. Puedes hacer saltos de línea con \n"
+//    foto:        "fotos/dia01.jpg"        (pon la foto en la carpeta fotos/)
+//    video:       "videos/dia05.mp4"       (mejor vídeos cortos, de menos de 25 MB)
+//    audio:       "audios/dia03.mp3"       (nota de voz o canción)
+//    audioTitulo: "Nuestra canción"
+//    vale:        { nombre: "Cena romántica", detalle: "Tú eliges el sitio" }
+//
+//  Los nombres de archivo tienen que coincidir EXACTAMENTE (mayúsculas incluidas).
+//  Si una foto todavía no existe, sale un marco bonito de reserva en su lugar.
+// =====================================================================
+
+window.CALENDARIO = {
+  anio: 2026,
+  pie: "con todo mi cariño",
+
+  // Clave para que TÚ puedas probarlo con otras fechas:
+  //   tuenlace/?prueba=navidad2026&dia=10     → simula que hoy es 10 de diciembre
+  //   tuenlace/?prueba=navidad2026&reset=1    → borra lo abierto en ese móvil
+  // Cámbiala por algo que ella no vaya a adivinar.
+  clavePrueba: "navidad2026",
+
+  dias: [
+    /* 1 */ { titulo: "Donde empezó todo", foto: "fotos/dia01.jpg",
+              texto: "Bueno amor, qué mejor que empezar este adviento con el primer día en el que nos conocimos. Aunque esta foto es de mucho después, siempre le estaré agradecido a la vida por ese día en el que se te ocurrió escribir ese mensaje a la cuenta del Rayo Vallecano jaja.\n\nParece coña que algo tan bonito haya empezado así y se haya convertido en nuestro día a día, pero siempre te daré las gracias por aquel mensaje, porque sin él quién sabe si estaríamos aquí o no…\n\nY sí… oficialmente esta es la primera foto que nos hicimos juntos, en esos primeros días de verano en la piscina de Consuegra jaja ♥" },
+    /* 2 */ { titulo: "Donde empezó todo", foto: "fotos/dia02.jpg",
+              texto: "Escribe aquí cómo os conocisteis o el primer recuerdo que tienes con ella." },
+    /* 3 */ { titulo: "Nuestra canción", audio: "audios/dia03.mp3", audioTitulo: "Dale al play",
+              texto: "Cada vez que suena me acuerdo de ti." },
+    /* 4 */ { titulo: "Un vale para ti", vale: { nombre: "Noche de pelis y mantita", detalle: "Tú eliges la peli, yo pongo las palomitas" } },
+    /* 5 */ { titulo: "Esta foto me encanta", foto: "fotos/dia05.jpg", texto: "Cuéntale por qué te gusta tanto esta foto." },
+    /* 6 */ { titulo: "Una nota de voz", audio: "audios/dia06.mp3", audioTitulo: "Escúchame", texto: "Grábale un audio diciéndole algo bonito." },
+    /* 7 */ { titulo: "Cosas que me encantan de ti", texto: "1. …\n2. …\n3. …\n4. …\n5. …" },
+    /* 8 */ { titulo: "Plan sorpresa", vale: { nombre: "Cena romántica", detalle: "Te recojo a las 21:00, ponte guapa (aunque ya lo eres)" } },
+    /* 9 */ { titulo: "Nuestro primer viaje", foto: "fotos/dia09.jpg", texto: "Escribe aquí un recuerdo de ese viaje." },
+    /* 10 */ { titulo: "Un día cualquiera contigo", foto: "fotos/dia10.jpg", texto: "Los días normales contigo son mis favoritos." },
+    /* 11 */ { titulo: "Vale de masaje", vale: { nombre: "Masaje de 20 minutos", detalle: "Sin prisas y sin quejarme" } },
+    /* 12 */ { titulo: "Un vídeo para ti", video: "videos/dia12.mp4", texto: "Un vídeo de algún momento vuestro." },
+    /* 13 */ { titulo: "Lo que más echo de menos", texto: "Escribe aquí lo que más echas de menos cuando no estáis juntos." },
+    /* 14 */ { titulo: "Desayuno en la cama", vale: { nombre: "Desayuno en la cama", detalle: "Con zumo, tostadas y mimos" } },
+    /* 15 */ { titulo: "Nuestra foto más tonta", foto: "fotos/dia15.jpg", texto: "Porque contigo hasta hacer el tonto es bonito." },
+    /* 16 */ { titulo: "Otra canción", audio: "audios/dia16.mp3", audioTitulo: "Esta me recuerda a ti" },
+    /* 17 */ { titulo: "Una promesa", texto: "Escribe aquí una promesa para el año que viene." },
+    /* 18 */ { titulo: "Plan de cine", vale: { nombre: "Cine · Fila 7", detalle: "2 entradas + palomitas grandes" } },
+    /* 19 */ { titulo: "Mi momento favorito de este año", foto: "fotos/dia19.jpg", texto: "Cuéntale cuál fue y por qué." },
+    /* 20 */ { titulo: "Pídeme lo que quieras", vale: { nombre: "Vale comodín", detalle: "Un deseo, el que tú quieras (dentro de lo legal 😇)" } },
+    /* 21 */ { titulo: "Lo que sueño contigo", texto: "Escribe aquí los planes y sueños que tienes con ella." },
+    /* 22 */ { titulo: "Un audio antes de dormir", audio: "audios/dia22.mp3", audioTitulo: "Para escuchar esta noche" },
+    /* 23 */ { titulo: "Mañana es el gran día", foto: "fotos/dia23.jpg", texto: "Ya solo queda una ventana… prepárate." },
+    /* 24 */ { titulo: "Feliz Nochebuena, mi amor", foto: "fotos/dia24.jpg", video: "",
+              texto: "Aquí va la carta larga del final.\n\nY una pista: busca debajo de… 🎁" }
+  ]
+};
