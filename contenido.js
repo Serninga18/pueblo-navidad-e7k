@@ -29,8 +29,8 @@ window.CALENDARIO = {
   dias: [
     /* 1 */ { titulo: "Donde empezó todo", foto: "fotos/dia01.jpg",
               texto: "Bueno amor, qué mejor que empezar este adviento con el primer día en el que nos conocimos. Aunque esta foto es de mucho después, siempre le estaré agradecido a la vida por ese día en el que se te ocurrió escribir ese mensaje a la cuenta del Rayo Vallecano jaja.\n\nParece coña que algo tan bonito haya empezado así y se haya convertido en nuestro día a día, pero siempre te daré las gracias por aquel mensaje, porque sin él quién sabe si estaríamos aquí o no…\n\nY sí… oficialmente esta es la primera foto que nos hicimos juntos, en esos primeros días de verano en la piscina de Consuegra jaja ♥" },
-    /* 2 */ { titulo: "Donde empezó todo", foto: "fotos/dia02.jpg",
-              texto: "Escribe aquí cómo os conocisteis o el primer recuerdo que tienes con ella." },
+    /* 2 */ { titulo: "La primera vez que te vi", audio: "audios/dia02.mp3", audioTitulo: "Dale al play, amor",
+              texto: "Ayer te conté cómo empezó todo con un mensaje… hoy quiero que escuches lo que pensé la primera vez que te vi.\n\nPonte los cascos y escúchame ♥" },
     /* 3 */ { titulo: "Nuestra canción", audio: "audios/dia03.mp3", audioTitulo: "Dale al play",
               texto: "Cada vez que suena me acuerdo de ti." },
     /* 4 */ { titulo: "Un vale para ti", vale: { nombre: "Noche de pelis y mantita", detalle: "Tú eliges la peli, yo pongo las palomitas" } },

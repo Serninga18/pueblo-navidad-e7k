@@ -256,7 +256,9 @@ function mostrar(d, nueva){
   const a = card.querySelector('.aud');
   if (a){
     const au=a.querySelector('audio'), b=a.querySelector('button'), bar=a.querySelector('.bar i');
-    b.onclick=()=>{ if(au.paused){au.play();b.textContent='❚❚'} else {au.pause();b.textContent='▶'} };
+    b.onclick=()=>{ au.paused ? au.play() : au.pause() };
+    au.onplay=()=>{ b.textContent='❚❚' };
+    au.onpause=()=>{ b.textContent='▶' };
     au.ontimeupdate=()=>{ bar.style.width=(au.currentTime/(au.duration||1)*100)+'%' };
     au.onended=()=>{ b.textContent='▶' };
     au.onerror=()=>{ a.querySelector('small').textContent='Audio no encontrado'; b.textContent='▶' };
