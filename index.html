@@ -201,6 +201,7 @@ video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 </div>
 <div class="toast" id="toast"></div>
 <canvas class="confetti" id="confetti"></canvas>
+<canvas class="confetti" id="fuegos" style="z-index:45"></canvas>
 
 <script src="contenido.js"></script>
 <script>
@@ -326,7 +327,9 @@ function abrir(d, el){
   if (s === 'avail'){
     el.classList.add('opening'); el.classList.remove('avail');
     estado.abiertas.push(d); store.set(estado);
-    setTimeout(()=>{ mostrar(d, true); pintar(); }, 750);
+    const x = (C.dias && C.dias[d-1]) || {};
+    if (x.final) granFinal(() => { mostrar(d, true); pintar(); });
+    else setTimeout(()=>{ mostrar(d, true); pintar(); }, 750);
   } else mostrar(d, false);
 }
 function esc(t){return String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -380,6 +383,7 @@ function mostrar(d, nueva){
     ${x.menu.platos.map(p=>`<div class="mn-p"><span>${esc(p.tipo)}</span><b>${esc(p.nombre)}</b>${p.nota?`<i>${esc(p.nota)}</i>`:''}</div>`).join('<div class="mn-sep">❦</div>')}
     ${x.menu.pie?`<div class="mn-pie">${esc(x.menu.pie)}</div>`:''}</div>`;
   if (x.firma) h += `<p class="firma">${esc(x.firma)}</p>`;
+  if (x.pd) h += `<p class="txt" style="margin-top:14px;font-style:italic">${esc(x.pd)}</p>`;
   if (x.lista) h += `<ol class="lista">${x.lista.map((t,i)=>`<li style="animation-delay:${.5+i*.35}s"><span>${i+1}</span>${esc(t)}</li>`).join('')}</ol>`;
   if (x.textoFinal) h += `<p class="txt">${esc(x.textoFinal)}</p>`;
   if (x.capsula) h += `<div class="caps" id="caps"></div>`;
@@ -413,6 +417,33 @@ function mostrar(d, nueva){
   modal.classList.add('on');
   if (nueva) confeti(d === TOTAL ? 260 : 110);
 }
+/* gran final: se encienden todas las ventanas y hay fuegos artificiales */
+function granFinal(cb){
+  const wins = [...document.querySelectorAll('.win')];
+  wins.forEach((w,i) => setTimeout(() => { w.classList.remove('locked','avail'); w.classList.add('opened'); }, 400 + i*110));
+  fuegos(6500);
+  setTimeout(cb, 400 + wins.length*110 + 2200);
+}
+function fuegos(ms){
+  const cv = document.getElementById('fuegos'), g = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#ffd36b','#ff6b6b','#ff9ad5','#9be7ff','#7ee0a1','#ffffff','#c9a6ff'];
+  let ps = [], fin = Date.now() + ms, prox = 0;
+  const explota = () => {
+    const x = innerWidth*(.15+Math.random()*.7), y = innerHeight*(.08+Math.random()*.32), c = cols[Math.floor(Math.random()*cols.length)], n = 60 + Math.random()*40;
+    for (let i=0;i<n;i++){ const a = Math.PI*2*i/n, v = 2 + Math.random()*3.5; ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c,r:1.6+Math.random()*1.4}); }
+  };
+  (function loop(){
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(0,0,0,0.18)'; g.globalAlpha = 1;
+    g.clearRect(0,0,cv.width,cv.height);
+    if (Date.now() < fin && Date.now() > prox){ explota(); prox = Date.now() + 250 + Math.random()*350; }
+    ps.forEach(p => { p.vy += .05; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.life -= .012;
+      g.globalAlpha = Math.max(p.life,0); g.fillStyle = p.c; g.beginPath(); g.arc(p.x,p.y,p.r,0,7); g.fill(); });
+    ps = ps.filter(p => p.life > 0);
+    if (ps.length || Date.now() < fin) requestAnimationFrame(loop); else g.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
 /* puzzle: toca dos piezas para intercambiarlas */
 function puzzle(d, cfg, box){
   estado.puzzles = estado.puzzles || {};

@@ -136,7 +136,9 @@ window.CALENDARIO = {
                texto: "Esa canción que te recuerda allí de donde vienes, y que cada vez que la escucho me hace formar parte de un pedacito de ti muy especial" },
     /* 23 */ { titulo: "Tu última pista 🔍", foto: "fotos/dia23.jpg",
                texto: "Mañana es el gran día… y hay algo escondido en este pueblo esperándote. Mira bien esta foto, porque es tu única pista. Busca por todo el pueblo, amor… a lo mejor tienes que mirar hacia arriba 😏" },
-    /* 24 */ { titulo: "Feliz Nochebuena, mi amor", foto: "fotos/dia24.jpg", video: "",
-              texto: "Aquí va la carta larga del final.\n\nY una pista: busca debajo de… 🎁" }
+    /* 24 */ { titulo: "Feliz Nochebuena, mi amor", final: true, estilo: "carta",
+               firma: "Tu novio, que te ama ♥",
+               pd: "P.D.: ya sabes dónde buscar… 🌙",
+               texto: "Bueno mi vida, qué te voy a decir a estas alturas que no sepas, que hoy tienes que estar volando ya en tu nuevo trabajo tan guapa como siempre, te amo como no pensé que se podía amar a nadie, espero que te haya gustado este adviento que lo he hecho con todo el cariño del mundo, y aunque parezca una chorrada tiene trabajo detrás, pero vamos, me tiraría toda la vida haciéndote cositas de estas solo para alegrarte cada día al despertarte y verte sonreír. Te amo con el alma mi amor, te amo. Espero que estas navidades no sean tan malas como dices, ya verás cómo todo va mejor de lo que los dos nos pensamos y que sobre todo, a pesar de la distancia, las vamos a pasar más juntos de lo que piensas, aunque sea con una videollamada o llamándote y escuchando tu voz que me enamoraaaaa. Te amo mi vida, feliz Navidad" }
   ]
 };
