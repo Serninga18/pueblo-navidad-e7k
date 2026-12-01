@@ -26,6 +26,9 @@ window.CALENDARIO = {
   // Cámbiala por algo que ella no vaya a adivinar.
   clavePrueba: "navidad2026",
 
+  // La luna del pueblo se puede tocar a partir de este día y lleva al regalo final
+  luna: { desde: 23, enlace: "https://serninga18.github.io/te-quiero/" },
+
   dias: [
     /* 1 */ { titulo: "Donde empezó todo", foto: "fotos/dia01.jpg",
               texto: "Bueno amor, qué mejor que empezar este adviento con el primer día en el que nos conocimos. Aunque esta foto es de mucho después, siempre le estaré agradecido a la vida por ese día en el que se te ocurrió escribir ese mensaje a la cuenta del Rayo Vallecano jaja.\n\nParece coña que algo tan bonito haya empezado así y se haya convertido en nuestro día a día, pero siempre te daré las gracias por aquel mensaje, porque sin él quién sabe si estaríamos aquí o no…\n\nY sí… oficialmente esta es la primera foto que nos hicimos juntos, en esos primeros días de verano en la piscina de Consuegra jaja ♥" },
@@ -131,7 +134,8 @@ window.CALENDARIO = {
                } },
     /* 22 */ { titulo: "Nuestra canción 🌋", youtube: "2NtjjLkwlsg",
                texto: "Esa canción que te recuerda allí de donde vienes, y que cada vez que la escucho me hace formar parte de un pedacito de ti muy especial" },
-    /* 23 */ { titulo: "Mañana es el gran día", foto: "fotos/dia23.jpg", texto: "Ya solo queda una ventana… prepárate." },
+    /* 23 */ { titulo: "Tu última pista 🔍", foto: "fotos/dia23.jpg",
+               texto: "Mañana es el gran día… y hay algo escondido en este pueblo esperándote. Mira bien esta foto, porque es tu única pista. Busca por todo el pueblo, amor… a lo mejor tienes que mirar hacia arriba 😏" },
     /* 24 */ { titulo: "Feliz Nochebuena, mi amor", foto: "fotos/dia24.jpg", video: "",
               texto: "Aquí va la carta larga del final.\n\nY una pista: busca debajo de… 🎁" }
   ]

@@ -19,6 +19,8 @@ h1{margin:0;font:700 clamp(28px,8.4vw,40px)/1.05 'Mountains of Christmas',cursiv
 .sub b{color:var(--gold);font-weight:500}
 .moon{position:absolute;top:calc(env(safe-area-inset-top) + 128px);right:28px;width:52px;height:52px;border-radius:50%;
  background:radial-gradient(circle at 40% 40%,#fffbe8,#f2e3b3);box-shadow:0 0 50px 16px rgba(255,240,190,.28)}
+.moon.activa{z-index:7;cursor:pointer;animation:lunaGlow 2.2s ease-in-out infinite}
+@keyframes lunaGlow{0%,100%{box-shadow:0 0 50px 16px rgba(255,240,190,.28)}50%{box-shadow:0 0 70px 26px rgba(255,235,170,.6);transform:scale(1.06)}}
 .moon::after{content:"";position:absolute;top:12px;left:14px;width:9px;height:9px;border-radius:50%;background:rgba(200,180,120,.35);box-shadow:16px 14px 0 -2px rgba(200,180,120,.3),4px 22px 0 -3px rgba(200,180,120,.25)}
 .star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s infinite}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
@@ -270,7 +272,18 @@ function pintar(){
     w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir(+w.dataset.d,w)}};
   });
   actualizarSub();
+  actualizarLuna();
 }
+
+/* la luna: escondite del regalo final */
+const luna = document.querySelector('.moon');
+function actualizarLuna(){
+  const activa = C.luna && C.luna.enlace && diaActual() >= (C.luna.desde || 23);
+  luna.classList.toggle('activa', !!activa);
+  luna.setAttribute('role', activa ? 'link' : 'presentation');
+  luna.title = activa ? '🌙' : '';
+}
+luna.onclick = () => { if (luna.classList.contains('activa')) location.href = C.luna.enlace; };
 
 /* texto de estado */
 const sub = document.getElementById('sub');
