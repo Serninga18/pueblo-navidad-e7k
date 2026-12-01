@@ -81,7 +81,7 @@ window.CALENDARIO = {
                texto: "Vale amor, esto solo te lo voy a dar una sola vez así que úsalo bien jsjs, tendrás la razón y yo me callaré la boca (menos cuando xingemos porque ahí siempre gano jijiji) ÚSALO BIEN y guárdalo para un día importante",
                vale: { nombre: "Fin de la discusión: tienes razón", detalle: "Un solo uso" } },
     /* 12 */ { titulo: "Monta el puzzle",
-               texto: "Hoy te toca trabajar un poquito… ¿sabrás montar esta foto? 🧩",
+               texto: "Amor toma, para que te entretengas un poco y juegues con tu novio (te lo he puesto facilito jsjs)",
                puzzle: { foto: "fotos/dia12.jpg", n: 4, ratio: "3/4",
                          textoFinal: "¡Lo has conseguido, amor! Pieza a pieza, igual que nosotros ♥" } },
     /* 13 */ { titulo: "Lo que más echo de menos", texto: "Escribe aquí lo que más echas de menos cuando no estáis juntos." },
