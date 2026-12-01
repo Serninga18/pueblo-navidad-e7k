@@ -110,6 +110,16 @@ video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 .card.carta .dia{color:#8a6a40}
 .card.carta p.txt{font:500 21px/1.6 Caveat,cursive;color:#3d2a14}
 .firma{margin:14px 0 0;text-align:right;font:700 24px Caveat,cursive;color:#5a3a1a}
+.menu{margin-top:14px;background:#14110f;color:#e9d9b0;border-radius:12px;padding:22px 18px;text-align:center;border:1px solid #c9a96a;box-shadow:inset 0 0 0 5px #14110f,inset 0 0 0 6px rgba(201,169,106,.5)}
+.mn-top{font:500 11px Inter;letter-spacing:4px;text-transform:uppercase;color:#c9a96a}
+.mn-r{margin-top:8px;font:italic 600 23px/1.2 'Playfair Display';color:#f3e2b5}
+.mn-l{margin-top:4px;font:italic 400 14px 'Playfair Display';color:#b9a37a}
+.mn-p{margin-top:16px}
+.mn-p span{display:block;font:500 11px Inter;letter-spacing:3px;text-transform:uppercase;color:#c9a96a}
+.mn-p b{display:block;margin-top:4px;font:500 17px/1.35 'Playfair Display';color:#fff4d6}
+.mn-p i{display:block;margin-top:3px;font:italic 400 13px 'Playfair Display';color:#a8956e}
+.mn-sep{margin-top:14px;color:#c9a96a;font-size:14px}
+.mn-pie{margin-top:18px;padding-top:12px;border-top:1px solid rgba(201,169,106,.3);font:italic 400 13px 'Playfair Display';color:#b9a37a}
 .puz{margin-top:12px}
 .pz-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 13px Inter;color:#b0702a;margin-bottom:8px}
 .pz-h b{font-weight:500;color:#7a1f1f;white-space:nowrap}
@@ -322,6 +332,9 @@ function mostrar(d, nueva){
     h += `<div class="vale ${usado?'used':''}"><div class="vt">${ops?'Reto elegido':'Vale canjeable'}</div><div class="vn">${esc(nombre)}</div><div class="vd">${ops?'':esc(x.vale.detalle||'')}</div>
       <button class="canjear">${usado?'Canjeado el '+usado:'Canjear vale'}</button><div class="stamp">CANJEADO</div></div>`;
   }
+  if (x.menu) h += `<div class="menu"><div class="mn-top">✦ Menú degustación ✦</div><div class="mn-r">${esc(x.menu.restaurante)}</div>${x.menu.lema?`<div class="mn-l">${esc(x.menu.lema)}</div>`:''}
+    ${x.menu.platos.map(p=>`<div class="mn-p"><span>${esc(p.tipo)}</span><b>${esc(p.nombre)}</b>${p.nota?`<i>${esc(p.nota)}</i>`:''}</div>`).join('<div class="mn-sep">❦</div>')}
+    ${x.menu.pie?`<div class="mn-pie">${esc(x.menu.pie)}</div>`:''}</div>`;
   if (x.firma) h += `<p class="firma">${esc(x.firma)}</p>`;
   if (x.lista) h += `<ol class="lista">${x.lista.map((t,i)=>`<li style="animation-delay:${.5+i*.35}s"><span>${i+1}</span>${esc(t)}</li>`).join('')}</ol>`;
   if (x.textoFinal) h += `<p class="txt">${esc(x.textoFinal)}</p>`;

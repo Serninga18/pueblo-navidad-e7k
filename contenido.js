@@ -95,7 +95,20 @@ window.CALENDARIO = {
                texto: "Para esas mañanas que cuestan un poquito más… guárdate este audio y escúchalo siempre que lo necesites ♥" },
     /* 17 */ { titulo: "Para esa niña", fotos: ["fotos/dia17a.jpg", "fotos/dia17b.jpg"],
                texto: "Ella estaría muy orgullosa de ver dónde has llegado amor, sigue así, trabaja duro y ya verás cómo todo nos va a ir bien amor" },
-    /* 18 */ { titulo: "Plan de cine", vale: { nombre: "Cine · Fila 7", detalle: "2 entradas + palomitas grandes" } },
+    /* 18 */ { titulo: "Esta noche cenamos fuera… de casa no, en casa 🕯️",
+               texto: "Amor, hoy viernes tienes reserva en el restaurante más exclusivo de la zona. Solo hay una mesa, solo hay un cocinero y solo hay una clienta VIP: tú.",
+               menu: {
+                 restaurante: "Restaurante CastellanoManchego ft. Canarias",
+                 lema: "Cocina de autor (el autor soy yo)",
+                 platos: [
+                   { tipo: "Entrante", nombre: "Sorpresa del chef", nota: "Con un toque manchego y mucho cariño" },
+                   { tipo: "Principal", nombre: "Plato secreto de la casa", nota: "Ni Canarias ni La Mancha lo han visto venir" },
+                   { tipo: "Postre", nombre: "Sorpresa del chef", nota: "Que es el propio chef, servido con besitos" },
+                   { tipo: "Bebida", nombre: "Lo que la señora desee", nota: "Mojo no incluido… o sí" }
+                 ],
+                 pie: "Velas, música y servicio de mesa incluidos · Propina en besos"
+               },
+               vale: { nombre: "Cena con velas cocinada por mí", detalle: "Tú solo tienes que sentarte y dejarte mimar" } },
     /* 19 */ { titulo: "Mi momento favorito de este año", foto: "fotos/dia19.jpg", texto: "Cuéntale cuál fue y por qué." },
     /* 20 */ { titulo: "Pídeme lo que quieras", vale: { nombre: "Vale comodín", detalle: "Un deseo, el que tú quieras (dentro de lo legal 😇)" } },
     /* 21 */ { titulo: "Lo que sueño contigo", texto: "Escribe aquí los planes y sueños que tienes con ella." },
