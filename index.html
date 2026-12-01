@@ -79,6 +79,8 @@ footer{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;
 .card h2{margin:4px 0 12px;font:700 30px/1.1 'Mountains of Christmas',cursive;color:#7a1f1f}
 .card p.txt{margin:12px 0 0;font:400 17px/1.6 'Playfair Display';white-space:pre-line}
 .foto{width:auto;max-width:100%;height:auto;max-height:58dvh;margin:0 auto;border-radius:10px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.2);border:6px solid #fff}
+.fotos{display:flex;flex-direction:column;gap:14px;padding:4px 6px}
+.fotos .foto{max-height:46dvh}
 .foto-ph{height:200px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#ffd36b,#c9762c);display:flex;align-items:center;justify-content:center;font-size:48px;border:6px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 .aud{margin-top:14px;display:flex;align-items:center;gap:12px;background:#7a1f1f;color:#fff;border-radius:40px;padding:8px 16px 8px 8px}
@@ -304,6 +306,7 @@ function mostrar(d, nueva){
   const x = (C.dias && C.dias[d-1]) || {};
   let h = `<button class="close" aria-label="Cerrar">×</button><div class="dia">Ventana ${d} · ${d} de diciembre</div><h2>${esc(x.titulo || 'Día '+d)}</h2>`;
   if (x.foto) h += `<img class="foto" src="${esc(x.foto)}" alt="" onerror="this.outerHTML='<div class=\\'foto-ph\\'>📸</div>'">`;
+  if (x.fotos) h += `<div class="fotos">${x.fotos.map((f,i)=>`<img class="foto" src="${esc(f)}" alt="" style="transform:rotate(${i%2?2:-2}deg)">`).join('')}</div>`;
   if (x.video) h += `<video src="${esc(x.video)}" controls playsinline preload="metadata" onerror="this.remove()"></video>`;
   if (x.audio) h += `<div class="aud"><button aria-label="Reproducir">▶</button><div class="bar"><i></i></div><small>${esc(x.audioTitulo || 'Escúchame')}</small><audio src="${esc(x.audio)}" preload="none"></audio></div>`;
   if (x.texto) h += `<p class="txt">${esc(x.texto)}</p>`;
