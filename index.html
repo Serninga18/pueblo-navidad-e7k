@@ -103,6 +103,14 @@ video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 .lista li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;font:400 16px/1.4 'Playfair Display';box-shadow:0 2px 6px rgba(122,31,31,.08);opacity:0;transform:translateY(12px);animation:li .5s ease-out forwards}
 .lista li span{flex:none;width:30px;height:30px;border-radius:50%;background:#7a1f1f;color:#ffd36b;display:flex;align-items:center;justify-content:center;font:700 18px 'Mountains of Christmas'}
 @keyframes li{to{opacity:1;transform:none}}
+.puz{margin-top:12px}
+.pz-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 13px Inter;color:#b0702a;margin-bottom:8px}
+.pz-h b{font-weight:500;color:#7a1f1f;white-space:nowrap}
+.pz-b{display:grid;gap:2px;margin:0 auto;background:#7a1f1f;border:4px solid #7a1f1f;border-radius:10px;overflow:hidden}
+.pz-p{cursor:pointer;transition:transform .15s,filter .15s;background-repeat:no-repeat}
+.pz-p.sel{transform:scale(.9);filter:brightness(1.25);outline:3px solid #ffd36b;outline-offset:-3px;z-index:1}
+.pz-b.done{gap:0;transition:gap .6s}
+.pz-ok{font:500 12px Inter;letter-spacing:2px;text-transform:uppercase;color:#b0702a;text-align:center;margin-bottom:10px}
 .clave{margin-top:14px;background:#2a1a3a;color:#f3e9ff;border-radius:14px;padding:16px}
 .cl-lock,.cl-ok{font:500 12px Inter;letter-spacing:2px;text-transform:uppercase;color:#ffd36b;text-align:center}
 .cl-msg{margin:10px 0 0;font:400 17px/1.6 'Playfair Display';white-space:pre-line;word-break:break-word}
@@ -310,8 +318,10 @@ function mostrar(d, nueva){
   if (x.textoFinal) h += `<p class="txt">${esc(x.textoFinal)}</p>`;
   if (x.capsula) h += `<div class="caps" id="caps"></div>`;
   if (x.clave) h += `<div class="clave" id="clave"></div>`;
+  if (x.puzzle) h += `<div class="puz" id="puz"></div>`;
   card.innerHTML = h;
   card.querySelector('.close').onclick = cerrar;
+  if (x.puzzle) puzzle(d, x.puzzle, card.querySelector('#puz'));
   if (x.clave) mensajeClave(d, x.clave, card.querySelector('#clave'));
   if (x.capsula) capsula(d, x.capsula, card.querySelector('#caps'));
   const a = card.querySelector('.aud');
@@ -336,6 +346,35 @@ function mostrar(d, nueva){
   modal.classList.add('on');
   if (nueva) confeti(d === TOTAL ? 260 : 110);
 }
+/* puzzle: toca dos piezas para intercambiarlas */
+function puzzle(d, cfg, box){
+  estado.puzzles = estado.puzzles || {};
+  const n = cfg.n || 3, N = n*n, ratio = cfg.ratio || '3/4';
+  const fin = () => `<img class="foto" src="${esc(cfg.foto)}" alt="">${cfg.textoFinal ? `<p class="txt">${esc(cfg.textoFinal)}</p>` : ''}`;
+  if (estado.puzzles[d]){ box.innerHTML = `<div class="pz-ok">🧩 Puzzle completado</div>` + fin(); return; }
+  let pos = [...Array(N).keys()];
+  do { for (let i=N-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pos[i],pos[j]]=[pos[j],pos[i]]; } } while (pos.every((p,i)=>p===i));
+  let sel = null, mov = 0;
+  box.innerHTML = `<div class="pz-h"><span>Toca dos piezas para cambiarlas</span><b id="pzm">0 movimientos</b></div>
+    <div class="pz-b" style="aspect-ratio:${ratio};width:min(100%, calc(60dvh * ${ratio}));grid-template-columns:repeat(${n},1fr)"></div>`;
+  const b = box.querySelector('.pz-b');
+  const pintar = () => {
+    b.innerHTML = pos.map((p,i)=>`<div class="pz-p ${p===i?'bien':''} ${sel===i?'sel':''}" data-i="${i}" style="background-image:url('${cfg.foto}');background-size:${n*100}% ${n*100}%;background-position:${(p%n)/(n-1)*100}% ${Math.floor(p/n)/(n-1)*100}%"></div>`).join('');
+    b.querySelectorAll('.pz-p').forEach(el => el.onclick = () => toca(+el.dataset.i));
+  };
+  const toca = i => {
+    if (sel === null){ sel = i; pintar(); return; }
+    if (sel !== i){ [pos[sel],pos[i]] = [pos[i],pos[sel]]; mov++; box.querySelector('#pzm').textContent = mov + (mov===1?' movimiento':' movimientos'); }
+    sel = null; pintar();
+    if (pos.every((p,k)=>p===k)){
+      estado.puzzles[d] = true; store.set(estado);
+      b.classList.add('done'); confeti(160);
+      setTimeout(()=>{ box.innerHTML = `<div class="pz-ok">🧩 ¡Conseguido en ${mov} movimientos!</div>` + fin(); }, 1200);
+    }
+  };
+  pintar();
+}
+
 /* mensaje en clave: se descifra al acertar la pista */
 function mensajeClave(d, cfg, box){
   estado.claves = estado.claves || {};
