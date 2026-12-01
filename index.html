@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08122b">
 <title>Tu pueblo de adviento</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--night1:#08122b;--night2:#1a2b57;--night3:#3d4f80;--gold:#ffd36b;--warm:#ffb35c;--cream:#fff8e6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -103,6 +103,11 @@ video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 .lista li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;font:400 16px/1.4 'Playfair Display';box-shadow:0 2px 6px rgba(122,31,31,.08);opacity:0;transform:translateY(12px);animation:li .5s ease-out forwards}
 .lista li span{flex:none;width:30px;height:30px;border-radius:50%;background:#7a1f1f;color:#ffd36b;display:flex;align-items:center;justify-content:center;font:700 18px 'Mountains of Christmas'}
 @keyframes li{to{opacity:1;transform:none}}
+.card.carta{background:radial-gradient(ellipse at 20% 10%,rgba(160,110,50,.18),transparent 45%),radial-gradient(ellipse at 85% 90%,rgba(140,90,40,.22),transparent 50%),repeating-linear-gradient(transparent 0 33px,rgba(120,90,50,.13) 33px 34px),#f3e4c4;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 50px rgba(120,80,30,.25)}
+.card.carta h2{font:700 30px/1.15 Caveat,cursive;color:#5a3a1a}
+.card.carta .dia{color:#8a6a40}
+.card.carta p.txt{font:500 21px/1.6 Caveat,cursive;color:#3d2a14}
+.firma{margin:14px 0 0;text-align:right;font:700 24px Caveat,cursive;color:#5a3a1a}
 .puz{margin-top:12px}
 .pz-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 13px Inter;color:#b0702a;margin-bottom:8px}
 .pz-h b{font-weight:500;color:#7a1f1f;white-space:nowrap}
@@ -314,11 +319,13 @@ function mostrar(d, nueva){
     h += `<div class="vale ${usado?'used':''}"><div class="vt">${ops?'Reto elegido':'Vale canjeable'}</div><div class="vn">${esc(nombre)}</div><div class="vd">${ops?'':esc(x.vale.detalle||'')}</div>
       <button class="canjear">${usado?'Canjeado el '+usado:'Canjear vale'}</button><div class="stamp">CANJEADO</div></div>`;
   }
+  if (x.firma) h += `<p class="firma">${esc(x.firma)}</p>`;
   if (x.lista) h += `<ol class="lista">${x.lista.map((t,i)=>`<li style="animation-delay:${.5+i*.35}s"><span>${i+1}</span>${esc(t)}</li>`).join('')}</ol>`;
   if (x.textoFinal) h += `<p class="txt">${esc(x.textoFinal)}</p>`;
   if (x.capsula) h += `<div class="caps" id="caps"></div>`;
   if (x.clave) h += `<div class="clave" id="clave"></div>`;
   if (x.puzzle) h += `<div class="puz" id="puz"></div>`;
+  card.className = 'card' + (x.estilo ? ' ' + x.estilo : '');
   card.innerHTML = h;
   card.querySelector('.close').onclick = cerrar;
   if (x.puzzle) puzzle(d, x.puzzle, card.querySelector('#puz'));
