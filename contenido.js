@@ -129,7 +129,8 @@ window.CALENDARIO = {
                  firma: "Tu novio, diciembre de 2026",
                  carta: "Bueno amor, ha pasado un año, UN AÑO, desde que te hice este adviento tan guay y tan chulo (me ayudé un poquito de alguna IA pero bueno, ingeniero en proceso que cuando leas esto espero estar cerca de recoger mi título jaja) y miras la vista atrás y mira amor, todo los momentos que hemos vivido, lo que hemos viajado (espero que mucho) y lo bien que te ha ido en tu nuevo trabajo en Málaga (ojalá y te hayan ascendido y todo) y aquí seguimos los dos juntitos, donde empezamos y como nos va e jsjsj, quién lo diría amor, espero que lleguemos a estas fechas más fuertes que las de este 2026 porque hemos tenido algún sube y baja pero sé que esto es para siempre y una prueba de ello es que aquí estás leyendo esto sjjs, te amo como el primer día y espero que sean muchos años y muchas navidades más las que pasemos juntos amor, te amo y te amaré siempre."
                } },
-    /* 22 */ { titulo: "Un audio antes de dormir", audio: "audios/dia22.mp3", audioTitulo: "Para escuchar esta noche" },
+    /* 22 */ { titulo: "Nuestra canción 🌋", youtube: "2NtjjLkwlsg",
+               texto: "Esa canción que te recuerda allí de donde vienes, y que cada vez que la escucho me hace formar parte de un pedacito de ti muy especial" },
     /* 23 */ { titulo: "Mañana es el gran día", foto: "fotos/dia23.jpg", texto: "Ya solo queda una ventana… prepárate." },
     /* 24 */ { titulo: "Feliz Nochebuena, mi amor", foto: "fotos/dia24.jpg", video: "",
               texto: "Aquí va la carta larga del final.\n\nY una pista: busca debajo de… 🎁" }
