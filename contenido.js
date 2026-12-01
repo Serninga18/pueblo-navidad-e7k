@@ -51,7 +51,19 @@ window.CALENDARIO = {
                   { p: "¿Quién me llamó en mitad de nuestro viaje a Valencia?", opciones: ["Pablo borracho perdío", "David diciéndome una gilipollez", "Tu madre preguntándome qué tal", "Mi jefe de la piscina"], correcta: 3 }
                 ]
               } },
-    /* 7 */ { titulo: "Cosas que me encantan de ti", texto: "1. …\n2. …\n3. …\n4. …\n5. …" },
+    /* 7 */ { titulo: "10 cosas que me enamoran de ti",
+              lista: [
+                "Cuando me miras fijamente a los ojos",
+                "Cuando me sonríes",
+                "Cuando me tratas como un bebé",
+                "Cuando me invitas a hacer cualquier cosa juntos",
+                "Cuando me llamas solo para decirme te amo",
+                "Cuando me petas a TikToks",
+                "Cuando xingamos jiji",
+                "Cuando me pasas fotos de tu carita sin pedírtelas",
+                "Tu manía de sacarme la lengua me enamora",
+                "Tu acento canario"
+              ] },
     /* 8 */ { titulo: "Plan sorpresa", vale: { nombre: "Cena romántica", detalle: "Te recojo a las 21:00, ponte guapa (aunque ya lo eres)" } },
     /* 9 */ { titulo: "Nuestro primer viaje", foto: "fotos/dia09.jpg", texto: "Escribe aquí un recuerdo de ese viaje." },
     /* 10 */ { titulo: "Un día cualquiera contigo", foto: "fotos/dia10.jpg", texto: "Los días normales contigo son mis favoritos." },

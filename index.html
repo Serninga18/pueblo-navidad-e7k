@@ -99,6 +99,10 @@ video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 .vale.used button{background:rgba(255,255,255,.15);color:#fff;cursor:default}
 .vale .stamp{position:absolute;right:16px;top:14px;transform:rotate(-14deg);border:2px solid #ffd36b;color:#ffd36b;font:600 12px Inter;letter-spacing:2px;padding:4px 8px;border-radius:6px;opacity:0}
 .vale.used .stamp{opacity:1}
+.lista{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.lista li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;font:400 16px/1.4 'Playfair Display';box-shadow:0 2px 6px rgba(122,31,31,.08);opacity:0;transform:translateY(12px);animation:li .5s ease-out forwards}
+.lista li span{flex:none;width:30px;height:30px;border-radius:50%;background:#7a1f1f;color:#ffd36b;display:flex;align-items:center;justify-content:center;font:700 18px 'Mountains of Christmas'}
+@keyframes li{to{opacity:1;transform:none}}
 .caps{margin-top:16px;transition:transform .7s,opacity .7s}
 .caps.closing{transform:scale(.6) translateY(20px);opacity:0}
 .dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
@@ -290,6 +294,8 @@ function mostrar(d, nueva){
     h += `<div class="vale ${usado?'used':''}"><div class="vt">${ops?'Reto elegido':'Vale canjeable'}</div><div class="vn">${esc(nombre)}</div><div class="vd">${ops?'':esc(x.vale.detalle||'')}</div>
       <button class="canjear">${usado?'Canjeado el '+usado:'Canjear vale'}</button><div class="stamp">CANJEADO</div></div>`;
   }
+  if (x.lista) h += `<ol class="lista">${x.lista.map((t,i)=>`<li style="animation-delay:${.5+i*.35}s"><span>${i+1}</span>${esc(t)}</li>`).join('')}</ol>`;
+  if (x.textoFinal) h += `<p class="txt">${esc(x.textoFinal)}</p>`;
   if (x.capsula) h += `<div class="caps" id="caps"></div>`;
   card.innerHTML = h;
   card.querySelector('.close').onclick = cerrar;
