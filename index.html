@@ -99,6 +99,35 @@ video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 .vale.used button{background:rgba(255,255,255,.15);color:#fff;cursor:default}
 .vale .stamp{position:absolute;right:16px;top:14px;transform:rotate(-14deg);border:2px solid #ffd36b;color:#ffd36b;font:600 12px Inter;letter-spacing:2px;padding:4px 8px;border-radius:6px;opacity:0}
 .vale.used .stamp{opacity:1}
+.caps{margin-top:16px;transition:transform .7s,opacity .7s}
+.caps.closing{transform:scale(.6) translateY(20px);opacity:0}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(122,31,31,.18)}
+.dots i.ok{background:#b0702a}.dots i.cur{background:#7a1f1f;transform:scale(1.3)}
+.cap-n{font:500 12px Inter;letter-spacing:2px;text-transform:uppercase;color:#b0702a;text-align:center}
+.cap-q{font:600 20px/1.35 'Playfair Display';color:#7a1f1f;text-align:center;margin:6px 0 14px}
+.cap-o{display:flex;flex-direction:column;gap:9px}
+.cap-o button{border:1.5px solid #e8c88a;background:#fff;border-radius:12px;padding:12px 14px;font:500 15px/1.35 Inter;color:#3a2a10;text-align:left;cursor:pointer;transition:.2s}
+.cap-o button.pick{background:#7a1f1f;border-color:#7a1f1f;color:#fff;transform:scale(1.02)}
+.cap-o button.ok{background:#2e8b57;border-color:#2e8b57;color:#fff}
+.cap-o button.ko{background:#c0392b;border-color:#c0392b;color:#fff;animation:shake .4s}
+.cap-o button:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{text-align:center;margin-top:12px;font:600 17px 'Playfair Display'}
+.fb.bien{color:#2e8b57}.fb.mal{color:#c0392b}
+.score{text-align:center;font:600 22px 'Playfair Display';color:#b0702a}
+.score span{font:700 56px 'Mountains of Christmas';color:#7a1f1f}
+.cap-r.bien{border-left:4px solid #2e8b57}.cap-r.mal{border-left:4px solid #c0392b}
+.cap-r span{display:block}.cap-r .sol{font-size:13px;color:#2e8b57;margin-top:2px}
+.sealed{text-align:center}
+.env2{position:relative;width:150px;height:96px;margin:6px auto 14px;background:#d4a05a;border-radius:6px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.env2::before{content:"";position:absolute;left:0;right:0;top:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-top:58px solid #c08a45}
+.seal{position:absolute;left:50%;top:38px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d64545,#8a1c1c);color:#ffd9d9;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.cap-h{font:700 24px 'Mountains of Christmas';color:#7a1f1f;text-align:center;margin-bottom:6px}
+.cap-p{margin:0 0 14px;font:400 15px/1.5 'Playfair Display'}
+.wa{display:inline-block;background:#25d366;color:#fff;text-decoration:none;font:500 15px Inter;padding:11px 18px;border-radius:24px}
+.cap-r{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+.cap-r b{display:block;color:#7a1f1f;font:600 14px 'Playfair Display';margin-bottom:3px}
 .toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,30px);opacity:0;transition:.35s;z-index:60;background:rgba(10,16,40,.92);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:14px;padding:10px 16px;border-radius:24px;max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
@@ -261,8 +290,10 @@ function mostrar(d, nueva){
     h += `<div class="vale ${usado?'used':''}"><div class="vt">${ops?'Reto elegido':'Vale canjeable'}</div><div class="vn">${esc(nombre)}</div><div class="vd">${ops?'':esc(x.vale.detalle||'')}</div>
       <button class="canjear">${usado?'Canjeado el '+usado:'Canjear vale'}</button><div class="stamp">CANJEADO</div></div>`;
   }
+  if (x.capsula) h += `<div class="caps" id="caps"></div>`;
   card.innerHTML = h;
   card.querySelector('.close').onclick = cerrar;
+  if (x.capsula) capsula(d, x.capsula, card.querySelector('#caps'));
   const a = card.querySelector('.aud');
   if (a){
     const au=a.querySelector('audio'), b=a.querySelector('button'), bar=a.querySelector('.bar i');
@@ -284,6 +315,61 @@ function mostrar(d, nueva){
   };
   modal.classList.add('on');
   if (nueva) confeti(d === TOTAL ? 260 : 110);
+}
+/* cápsula del tiempo: preguntas con opciones, selladas hasta una fecha */
+function capsula(d, cfg, box){
+  estado.capsulas = estado.capsulas || {};
+  const P = cfg.preguntas || [];
+  const abre = new Date(cfg.abre || (ANIO+1)+'-12-0'+d);
+  const fmt = abre.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  const guardada = estado.capsulas[d];
+  const quiz = P.some(q => q.correcta !== undefined);
+  const esOk = (q,k) => Array.isArray(q.correcta) ? q.correcta.includes(k) : k === q.correcta;
+  const buenas = q => [].concat(q.correcta).map(k=>q.opciones[k]).join(' / ');
+  const texto = r => P.map((q,i)=>`${i+1}. ${q.p}\n→ ${q.opciones[r[i]]}${quiz ? (esOk(q,r[i])?' ✅':' ❌') : ''}`).join('\n\n');
+  const wa = r => 'https://wa.me/?text=' + encodeURIComponent('📦 Mi cápsula del tiempo (abrir el ' + fmt + ')\n\n' + texto(r) + '\n\n♥');
+  if (quiz && guardada){
+    const r = guardada.r, ok = P.filter((q,i)=>esOk(q,r[i])).length;
+    const msg = (cfg.mensajes || {})[ok] || (ok===P.length ? '¡Perfecta! Te acuerdas de todo, te mereces un beso extra 😘' : ok >= P.length-2 ? '¡Muy bien amor! Casi perfecto ♥' : 'Uy… vas a tener que repasar conmigo jijiji');
+    const waq = 'https://wa.me/?text=' + encodeURIComponent('📝 Mi resultado en el quiz del adviento: ' + ok + ' de ' + P.length + '\n\n' + texto(r) + '\n\n♥');
+    box.innerHTML = `<div class="score"><span>${ok}</span>/${P.length}</div><div class="cap-h">${ok===P.length?'¡Has acertado todas!':'Has acertado '+ok+' de '+P.length}</div><p class="cap-p">${esc(msg)}</p>`
+      + P.map((q,i)=>`<div class="cap-r ${esOk(q,r[i])?'bien':'mal'}"><b>${esc(q.p)}</b><span>${esOk(q,r[i])?'✅ ':'❌ '}${esc(q.opciones[r[i]])}</span>${!esOk(q,r[i])?`<span class="sol">Era: ${esc(buenas(q))}</span>`:''}</div>`).join('')
+      + `<div style="text-align:center;margin-top:14px"><a class="wa" href="${waq}" target="_blank" rel="noopener">Mandarle mi resultado a mi amor</a></div>`;
+    return;
+  }
+  if (guardada){
+    if (ahora() >= abre){
+      box.innerHTML = `<div class="cap-h">Tu cápsula de ${ANIO} ✨</div>` + P.map((q,i)=>`<div class="cap-r"><b>${esc(q.p)}</b><span>${esc(q.opciones[guardada.r[i]])}</span></div>`).join('');
+    } else {
+      const dias = Math.ceil((abre - ahora())/864e5);
+      box.innerHTML = `<div class="sealed"><div class="env2"><div class="seal">♥</div></div>
+        <div class="cap-h">Cápsula sellada</div><p class="cap-p">Se abrirá el <b>${fmt}</b><br>Faltan ${dias} días</p>
+        <a class="wa" href="${wa(guardada.r)}" target="_blank" rel="noopener">Mandarle una copia a mi amor</a></div>`;
+    }
+    return;
+  }
+  const r = [];
+  const paso = i => {
+    if (i >= P.length){
+      estado.capsulas[d] = {r, fecha: new Date().toISOString()}; store.set(estado);
+      box.classList.add('closing'); setTimeout(()=>{ box.classList.remove('closing'); capsula(d,cfg,box); confeti(80); }, 700);
+      return;
+    }
+    const q = P[i];
+    box.innerHTML = `<div class="dots">${P.map((_,k)=>`<i class="${k<i?'ok':k===i?'cur':''}"></i>`).join('')}</div>
+      <div class="cap-n">Pregunta ${i+1} de ${P.length}</div><div class="cap-q">${esc(q.p)}</div>
+      <div class="cap-o">${q.opciones.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+    box.querySelectorAll('.cap-o button').forEach(b=>b.onclick=()=>{
+      const bs = box.querySelectorAll('.cap-o button'); bs.forEach(x=>x.disabled=true);
+      r[i] = +b.dataset.k;
+      if (q.correcta === undefined){ b.classList.add('pick'); setTimeout(()=>paso(i+1), 450); return; }
+      const bien = esOk(q, r[i]);
+      b.classList.add(bien ? 'ok' : 'ko'); if (!bien) [].concat(q.correcta).forEach(k=>bs[k].classList.add('ok'));
+      box.insertAdjacentHTML('beforeend', `<div class="fb ${bien?'bien':'mal'}">${bien ? '¡Correcto! ♥' : 'Ohhh… casi 🙈'}</div>`);
+      setTimeout(()=>paso(i+1), bien ? 1100 : 1900);
+    });
+  };
+  paso(0);
 }
 function cerrar(){
   modal.classList.remove('on');

@@ -39,7 +39,18 @@ window.CALENDARIO = {
     /* 5 */ { titulo: "Reto de sábado",
               texto: "Hoy toca reto para los dos. Elige uno… y esta noche lo cumplimos juntos.",
               vale: { opciones: ["Cocinar un plato nuevo los dos juntos", "Aprender algo desde 0 los dos"], detalle: "Solo puedes elegir uno, piénsalo bien 😏" } },
-    /* 6 */ { titulo: "Una nota de voz", audio: "audios/dia06.mp3", audioTitulo: "Escúchame", texto: "Grábale un audio diciéndole algo bonito." },
+    /* 6 */ { titulo: "¿Cuánto te acuerdas?",
+              texto: "Hoy te toca pensar un poquito a ver si te acuerdas de estas cosillas de este año jijiji",
+              // Quiz: "correcta" es la posición de la respuesta buena (0 = la primera, 1 = la segunda…)
+              capsula: {
+                preguntas: [
+                  { p: "¿Cuándo fue el primer día que nos volvimos a ver?", opciones: ["7 de junio", "29 de mayo", "15 de junio", "16 de julio"], correcta: 0 },
+                  { p: "¿Quiénes fueron a tu cumple?", opciones: ["Pablo, José y Vega", "Miniterre y María", "Guzmán y Pablo", "Mi perrita Luna y mi gato"], correcta: 2 },
+                  { p: "¿Dónde fue nuestra primera fiesta juntos?", opciones: ["Toledo", "Consuegra", "Alcázar", "Turleque"], correcta: 2 },
+                  { p: "¿Dónde es nuestro spot preferido para xingar jsjsjs?", opciones: ["Mi coche", "Mi BMW", "Mi automóvil de 4 ruedas con motor", "En la calle"], correcta: [0, 1, 2] },
+                  { p: "¿Quién me llamó en mitad de nuestro viaje a Valencia?", opciones: ["Pablo borracho perdío", "David diciéndome una gilipollez", "Tu madre preguntándome qué tal", "Mi jefe de la piscina"], correcta: 3 }
+                ]
+              } },
     /* 7 */ { titulo: "Cosas que me encantan de ti", texto: "1. …\n2. …\n3. …\n4. …\n5. …" },
     /* 8 */ { titulo: "Plan sorpresa", vale: { nombre: "Cena romántica", detalle: "Te recojo a las 21:00, ponte guapa (aunque ya lo eres)" } },
     /* 9 */ { titulo: "Nuestro primer viaje", foto: "fotos/dia09.jpg", texto: "Escribe aquí un recuerdo de ese viaje." },
