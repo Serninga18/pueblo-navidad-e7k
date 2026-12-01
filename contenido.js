@@ -109,8 +109,18 @@ window.CALENDARIO = {
                  pie: "Velas, música y servicio de mesa incluidos · Propina en besos"
                },
                vale: { nombre: "Cena con velas cocinada por mí", detalle: "Tú solo tienes que sentarte y dejarte mimar" } },
-    /* 19 */ { titulo: "Mi momento favorito de este año", foto: "fotos/dia19.jpg", texto: "Cuéntale cuál fue y por qué." },
-    /* 20 */ { titulo: "Pídeme lo que quieras", vale: { nombre: "Vale comodín", detalle: "Un deseo, el que tú quieras (dentro de lo legal 😇)" } },
+    /* 19 */ { titulo: "Adivina, adivinanza",
+               texto: "Si la aciertas, mañana te espera una sorpresa… si no, no hay sorpresa jiji 🤫",
+               clave: {
+                 pista: "Vivo en tu bolsillo y duermo a tu lado, te despierto por la mañana y te robo horas sin que te des cuenta, por mí te llegan mil TikToks de tu novio… Mañana me vas a dejar en un cajón. ¿Quién soy?",
+                 pista2: "Lo estás usando ahora mismo para leer esto 😏",
+                 respuestas: ["movil", "el movil", "telefono", "el telefono", "smartphone", "iphone"],
+                 contiene: ["movil", "telefono"],
+                 mensaje: "🔓 ¡Correcto! Has desbloqueado la sorpresa de mañana… pero tendrás que esperar a mañana para verla 😏"
+               } },
+    /* 20 */ { titulo: "Hoy desconectamos", requiere: 19,
+               texto: "Ayer lo adivinaste: hoy ese móvil se queda en un cajón. Nada de notificaciones, nada de TikToks, nada de nada… solo tú y yo, todo el día ♥",
+               vale: { nombre: "Un día entero sin móviles, solo nosotros", detalle: "Los móviles al cajón y el día entero para los dos" } },
     /* 21 */ { titulo: "Lo que sueño contigo", texto: "Escribe aquí los planes y sueños que tienes con ella." },
     /* 22 */ { titulo: "Un audio antes de dormir", audio: "audios/dia22.mp3", audioTitulo: "Para escuchar esta noche" },
     /* 23 */ { titulo: "Mañana es el gran día", foto: "fotos/dia23.jpg", texto: "Ya solo queda una ventana… prepárate." },

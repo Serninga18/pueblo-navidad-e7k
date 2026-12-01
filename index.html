@@ -315,6 +315,19 @@ function esc(t){return String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 function mostrar(d, nueva){
   const x = (C.dias && C.dias[d-1]) || {};
   let h = `<button class="close" aria-label="Cerrar">×</button><div class="dia">Ventana ${d} · ${d} de diciembre</div><h2>${esc(x.titulo || 'Día '+d)}</h2>`;
+  if (x.requiere && !(estado.claves || {})[x.requiere]){
+    h += `<div class="clave" style="text-align:center"><div class="cl-lock">🔒 Sorpresa bloqueada</div>
+      <p class="cl-msg">Primero tienes que resolver la adivinanza del día ${x.requiere}…</p>
+      <div class="cl-row" style="justify-content:center"><button id="irReq" style="padding:11px 16px">Ir a la adivinanza</button></div></div>`;
+    card.className = 'card'; card.innerHTML = h;
+    card.querySelector('.close').onclick = cerrar;
+    card.querySelector('#irReq').onclick = () => {
+      if (estadoDe(x.requiere) === 'avail'){ estado.abiertas.push(x.requiere); store.set(estado); pintar(); }
+      mostrar(x.requiere, false);
+    };
+    modal.classList.add('on');
+    return;
+  }
   if (x.foto) h += `<img class="foto" src="${esc(x.foto)}" alt="" onerror="this.outerHTML='<div class=\\'foto-ph\\'>📸</div>'">`;
   if (x.fotos) h += `<div class="fotos">${x.fotos.map((f,i)=>`<img class="foto" src="${esc(f)}" alt="" style="transform:rotate(${i%2?2:-2}deg)">`).join('')}</div>`;
   if (x.video) h += `<video src="${esc(x.video)}" controls playsinline preload="metadata" onerror="this.remove()"></video>`;
