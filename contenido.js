@@ -64,7 +64,9 @@ window.CALENDARIO = {
                 "Tu manía de sacarme la lengua me enamora",
                 "Tu acento canario"
               ] },
-    /* 8 */ { titulo: "Plan sorpresa", vale: { nombre: "Cena romántica", detalle: "Te recojo a las 21:00, ponte guapa (aunque ya lo eres)" } },
+    /* 8 */ { titulo: "Hoy es festivo, amor",
+              texto: "Hoy no hay que madrugar, no hay prisas y no hay nada más importante que tú y yo.\n\nAsí que hoy el plan es el mejor de todos: tú, yo, una mantita y cero despertadores jiji. Tú eliges la peli… aunque ya sabemos los dos quién se va a dormir a los 20 minutos 😴♥",
+              vale: { nombre: "Siesta abrazados + peli", detalle: "Sin despertador, sin móviles y sin soltarte. Mantita y algo rico para picar incluidos" } },
     /* 9 */ { titulo: "Nuestro primer viaje", foto: "fotos/dia09.jpg", texto: "Escribe aquí un recuerdo de ese viaje." },
     /* 10 */ { titulo: "Un día cualquiera contigo", foto: "fotos/dia10.jpg", texto: "Los días normales contigo son mis favoritos." },
     /* 11 */ { titulo: "Vale de masaje", vale: { nombre: "Masaje de 20 minutos", detalle: "Sin prisas y sin quejarme" } },
