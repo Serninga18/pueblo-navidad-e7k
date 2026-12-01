@@ -93,6 +93,9 @@ video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 .vale .vn{font:600 20px 'Playfair Display';margin:4px 0}
 .vale .vd{font-size:13px;opacity:.85}
 .vale button{margin-top:12px;border:0;border-radius:20px;padding:9px 16px;font:500 14px Inter;background:#ffd36b;color:#7a1f1f;cursor:pointer}
+.vale .opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.vale .opt{margin:0;width:100%;text-align:left;padding:12px 16px;border-radius:12px;background:rgba(255,211,107,.14);color:#fff3d6;border:1.5px dashed #ffd36b;font:600 16px 'Playfair Display'}
+.vale .opt:active{background:#ffd36b;color:#7a1f1f}
 .vale.used button{background:rgba(255,255,255,.15);color:#fff;cursor:default}
 .vale .stamp{position:absolute;right:16px;top:14px;transform:rotate(-14deg);border:2px solid #ffd36b;color:#ffd36b;font:600 12px Inter;letter-spacing:2px;padding:4px 8px;border-radius:6px;opacity:0}
 .vale.used .stamp{opacity:1}
@@ -246,10 +249,17 @@ function mostrar(d, nueva){
   if (x.video) h += `<video src="${esc(x.video)}" controls playsinline preload="metadata" onerror="this.remove()"></video>`;
   if (x.audio) h += `<div class="aud"><button aria-label="Reproducir">▶</button><div class="bar"><i></i></div><small>${esc(x.audioTitulo || 'Escúchame')}</small><audio src="${esc(x.audio)}" preload="none"></audio></div>`;
   if (x.texto) h += `<p class="txt">${esc(x.texto)}</p>`;
-  if (x.vale){
+  estado.elecciones = estado.elecciones || {};
+  const ops = x.vale && x.vale.opciones;
+  const elegida = ops ? estado.elecciones[d] : undefined;
+  if (ops && elegida === undefined){
+    h += `<div class="vale"><div class="vt">Elige tu reto</div><div class="vd">${esc(x.vale.detalle||'Solo puedes elegir uno, piénsalo bien 😏')}</div>
+      <div class="opts">${ops.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+  } else if (x.vale){
     const usado = estado.vales[d];
-    h += `<div class="vale ${usado?'used':''}"><div class="vt">Vale canjeable</div><div class="vn">${esc(x.vale.nombre)}</div><div class="vd">${esc(x.vale.detalle||'')}</div>
-      <button>${usado?'Canjeado el '+usado:'Canjear vale'}</button><div class="stamp">CANJEADO</div></div>`;
+    const nombre = ops ? ops[elegida] : x.vale.nombre;
+    h += `<div class="vale ${usado?'used':''}"><div class="vt">${ops?'Reto elegido':'Vale canjeable'}</div><div class="vn">${esc(nombre)}</div><div class="vd">${ops?'':esc(x.vale.detalle||'')}</div>
+      <button class="canjear">${usado?'Canjeado el '+usado:'Canjear vale'}</button><div class="stamp">CANJEADO</div></div>`;
   }
   card.innerHTML = h;
   card.querySelector('.close').onclick = cerrar;
@@ -263,7 +273,11 @@ function mostrar(d, nueva){
     au.onended=()=>{ b.textContent='▶' };
     au.onerror=()=>{ a.querySelector('small').textContent='Audio no encontrado'; b.textContent='▶' };
   }
-  const v = card.querySelector('.vale button');
+  card.querySelectorAll('.vale .opt').forEach(b=>b.onclick=()=>{
+    if(!confirm('¿Eliges "'+b.textContent+'"? 💌')) return;
+    estado.elecciones[d] = +b.dataset.i; store.set(estado); mostrar(d,false);
+  });
+  const v = card.querySelector('.vale .canjear');
   if (v && !estado.vales[d]) v.onclick=()=>{
     if(!confirm('¿Canjear este vale ahora? 💌')) return;
     estado.vales[d] = new Date().toLocaleDateString('es-ES'); store.set(estado); mostrar(d,false);
