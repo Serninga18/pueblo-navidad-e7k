@@ -219,10 +219,13 @@ try {
   const d = r.headers.get('Date');
   if (d) { const t = new Date(d).getTime(); if (!isNaN(t)) desfase = t - Date.now(); }
 } catch(e) {}
-const ahora = () => new Date(Date.now() + desfase);
+let fechaPrueba = null;
+const ahora = () => fechaPrueba ? new Date(fechaPrueba) : new Date(Date.now() + desfase);
 
 // Modo prueba para ti: ?prueba=CLAVE&dia=7 simula que hoy es 7 de diciembre
+// (y &fecha=2027-12-21 simula una fecha completa, para probar las cartas selladas)
 const prueba = C.clavePrueba && params.get('prueba') === C.clavePrueba;
+if (prueba && params.get('fecha')) fechaPrueba = params.get('fecha') + 'T12:00:00';
 function diaActual(){
   if (prueba && params.get('dia')) return +params.get('dia');
   const n = ahora();
@@ -313,7 +316,7 @@ function abrir(d, el){
 }
 function esc(t){return String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function mostrar(d, nueva){
-  const x = (C.dias && C.dias[d-1]) || {};
+  let x = (C.dias && C.dias[d-1]) || {};
   let h = `<button class="close" aria-label="Cerrar">×</button><div class="dia">Ventana ${d} · ${d} de diciembre</div><h2>${esc(x.titulo || 'Día '+d)}</h2>`;
   if (x.requiere && !(estado.claves || {})[x.requiere]){
     h += `<div class="clave" style="text-align:center"><div class="cl-lock">🔒 Sorpresa bloqueada</div>
@@ -327,6 +330,18 @@ function mostrar(d, nueva){
     };
     modal.classList.add('on');
     return;
+  }
+  if (x.sellada){
+    const abre = new Date(x.sellada.abre), fmt = abre.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+    if (ahora() < abre){
+      const dias = Math.ceil((abre - ahora())/864e5);
+      h += `${x.sellada.textoAntes ? `<p class="txt">${esc(x.sellada.textoAntes)}</p>` : ''}
+        <div class="sealed" style="margin-top:16px"><div class="env2"><div class="seal">♥</div></div>
+        <div class="cap-h">Carta sellada</div><p class="cap-p">Se abrirá el <b>${fmt}</b><br>Faltan ${dias} días</p></div>`;
+    } else {
+      x = Object.assign({}, x, { estilo: 'carta', texto: x.sellada.carta, firma: x.sellada.firma, titulo: x.sellada.tituloAbierta || x.titulo });
+      h = h.replace(/<h2>.*?<\/h2>/, `<h2>${esc(x.titulo)}</h2><div class="cl-ok" style="color:#8a6a40;text-align:left;margin:-6px 0 6px">✉️ Abierta el ${fmt}</div>`);
+    }
   }
   if (x.foto) h += `<img class="foto" src="${esc(x.foto)}" alt="" onerror="this.outerHTML='<div class=\\'foto-ph\\'>📸</div>'">`;
   if (x.fotos) h += `<div class="fotos">${x.fotos.map((f,i)=>`<img class="foto" src="${esc(f)}" alt="" style="transform:rotate(${i%2?2:-2}deg)">`).join('')}</div>`;
