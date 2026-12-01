@@ -75,7 +75,8 @@ window.CALENDARIO = {
                 contiene: ["plaza"],
                 mensaje: "Jiji, menos mal que te acuerdas porque si no te acuchillo mi amor, todo con amor siempre sjjsj, te amoooooooooooo"
               } },
-    /* 10 */ { titulo: "Un día cualquiera contigo", foto: "fotos/dia10.jpg", texto: "Los días normales contigo son mis favoritos." },
+    /* 10 */ { titulo: "Mi foto favorita de ti", foto: "fotos/dia10.jpg",
+               texto: "Esta es mi foto favorita tuya amor, ¿por qué? Porque veo en tu mirada todo lo que me has dicho alguna vez, y todo lo que sientes por mí. Esa mirada que me enamoró desde el primer día y hace que cada día me enamore un poquito más, todo eso lo veo cada vez que te veo, y por eso esta es mi foto favorita tuya." },
     /* 11 */ { titulo: "Vale de masaje", vale: { nombre: "Masaje de 20 minutos", detalle: "Sin prisas y sin quejarme" } },
     /* 12 */ { titulo: "Un vídeo para ti", video: "videos/dia12.mp4", texto: "Un vídeo de algún momento vuestro." },
     /* 13 */ { titulo: "Lo que más echo de menos", texto: "Escribe aquí lo que más echas de menos cuando no estáis juntos." },
