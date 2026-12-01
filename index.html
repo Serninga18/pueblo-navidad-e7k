@@ -103,6 +103,18 @@ video{width:100%;border-radius:10px;margin-top:12px;background:#000}
 .lista li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;font:400 16px/1.4 'Playfair Display';box-shadow:0 2px 6px rgba(122,31,31,.08);opacity:0;transform:translateY(12px);animation:li .5s ease-out forwards}
 .lista li span{flex:none;width:30px;height:30px;border-radius:50%;background:#7a1f1f;color:#ffd36b;display:flex;align-items:center;justify-content:center;font:700 18px 'Mountains of Christmas'}
 @keyframes li{to{opacity:1;transform:none}}
+.clave{margin-top:14px;background:#2a1a3a;color:#f3e9ff;border-radius:14px;padding:16px}
+.cl-lock,.cl-ok{font:500 12px Inter;letter-spacing:2px;text-transform:uppercase;color:#ffd36b;text-align:center}
+.cl-msg{margin:10px 0 0;font:400 17px/1.6 'Playfair Display';white-space:pre-line;word-break:break-word}
+.cl-msg.cif{color:#c9a6ff;letter-spacing:2px;animation:glitch 1.4s infinite}
+@keyframes glitch{0%,100%{opacity:1}50%{opacity:.6}}
+.cl-pista{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.2);font:600 17px 'Playfair Display';color:#fff;text-align:center}
+.cl-row{display:flex;gap:8px;margin-top:10px}
+.cl-row input{flex:1;min-width:0;border:0;border-radius:10px;padding:11px 12px;font:400 16px Inter;background:#fff;color:#2a1a3a}
+.cl-row button{border:0;border-radius:10px;padding:0 14px;background:#ffd36b;color:#2a1a3a;font:600 14px Inter;cursor:pointer}
+.cl-row input.shake{animation:shake .4s}
+.cl-err{min-height:20px;margin-top:6px;font-size:14px;color:#ffb3b3;text-align:center}
+.cl-p2{font-size:14px;color:#e0d0ff;text-align:center}
 .caps{margin-top:16px;transition:transform .7s,opacity .7s}
 .caps.closing{transform:scale(.6) translateY(20px);opacity:0}
 .dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
@@ -297,8 +309,10 @@ function mostrar(d, nueva){
   if (x.lista) h += `<ol class="lista">${x.lista.map((t,i)=>`<li style="animation-delay:${.5+i*.35}s"><span>${i+1}</span>${esc(t)}</li>`).join('')}</ol>`;
   if (x.textoFinal) h += `<p class="txt">${esc(x.textoFinal)}</p>`;
   if (x.capsula) h += `<div class="caps" id="caps"></div>`;
+  if (x.clave) h += `<div class="clave" id="clave"></div>`;
   card.innerHTML = h;
   card.querySelector('.close').onclick = cerrar;
+  if (x.clave) mensajeClave(d, x.clave, card.querySelector('#clave'));
   if (x.capsula) capsula(d, x.capsula, card.querySelector('#caps'));
   const a = card.querySelector('.aud');
   if (a){
@@ -322,6 +336,47 @@ function mostrar(d, nueva){
   modal.classList.add('on');
   if (nueva) confeti(d === TOTAL ? 260 : 110);
 }
+/* mensaje en clave: se descifra al acertar la pista */
+function mensajeClave(d, cfg, box){
+  estado.claves = estado.claves || {};
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim();
+  const SIM = '✦✧★☆♠♣♥♦✿❀❁✺✹✸✷⚘⚜☽☾✶✵';
+  const cifra = t => [...t].map((c,i) => /\s/.test(c) ? c : SIM[(c.charCodeAt(0)*7 + i*5) % SIM.length]).join('');
+  const msg = cfg.mensaje || '';
+  if (estado.claves[d]){ box.innerHTML = `<div class="cl-ok">🔓 Mensaje descifrado</div><p class="cl-msg">${esc(msg)}</p>`; return; }
+  box.innerHTML = `<div class="cl-lock">🔒 Mensaje cifrado</div><p class="cl-msg cif">${esc(cifra(msg))}</p>
+    <div class="cl-pista">${esc(cfg.pista)}</div>
+    <div class="cl-row"><input type="text" placeholder="Escribe tu respuesta…" autocomplete="off" autocapitalize="off"><button>Descifrar</button></div>
+    <div class="cl-err"></div><div class="cl-p2"></div>`;
+  const inp = box.querySelector('input'), btn = box.querySelector('button'), err = box.querySelector('.cl-err'), p2 = box.querySelector('.cl-p2');
+  let fallos = 0;
+  const probar = () => {
+    const v = norm(inp.value);
+    if (!v){ err.textContent = 'Escribe algo primero, amor'; return; }
+    const ok = (cfg.respuestas||[]).some(r => v === norm(r)) || (cfg.contiene||[]).some(k => v.includes(norm(k)));
+    if (!ok){
+      fallos++; err.textContent = ['Mmm… no, piensa un poquito más 🤔','Nooo… ¡casi! (o no jaja)','Venga amor, que tú sabes 🙈'][Math.min(fallos-1,2)];
+      inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake');
+      if (fallos >= 3 && cfg.pista2) p2.innerHTML = `<b>Pista extra:</b> ${esc(cfg.pista2)}`;
+      return;
+    }
+    estado.claves[d] = true; store.set(estado);
+    err.textContent = ''; box.querySelector('.cl-row').remove(); p2.remove(); box.querySelector('.cl-pista').remove();
+    box.querySelector('.cl-lock').outerHTML = '<div class="cl-ok">🔓 ¡Correcto! Descifrando…</div>';
+    const el = box.querySelector('.cl-msg'); el.classList.remove('cif');
+    const chars = [...msg], cur = [...cifra(msg)]; let i = 0;
+    const t = setInterval(() => {
+      for (let k = 0; k < 3 && i < chars.length; k++, i++) cur[i] = chars[i];
+      for (let j = i; j < Math.min(i+4, chars.length); j++) if (!/\s/.test(chars[j])) cur[j] = SIM[Math.floor(Math.random()*SIM.length)];
+      el.textContent = cur.join('');
+      if (i >= chars.length){ clearInterval(t); el.textContent = msg; box.querySelector('.cl-ok').textContent = '🔓 Mensaje descifrado'; confeti(120); }
+    }, 35);
+  };
+  btn.onclick = probar;
+  inp.onkeydown = e => { if (e.key === 'Enter') probar(); };
+  inp.oninput = () => { err.textContent = ''; };
+}
+
 /* cápsula del tiempo: preguntas con opciones, selladas hasta una fecha */
 function capsula(d, cfg, box){
   estado.capsulas = estado.capsulas || {};
